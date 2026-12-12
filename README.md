@@ -6,10 +6,15 @@ Paul&Mark AI 문의 위젯 운영 배포본.
 - 개발·미리보기는 paulnmark-site-preview 저장소에서 한다. 여기에는 검증된 파일만 복사한다.
 - 강사료 금액은 어떤 파일에도 넣지 않는다. 예산 구간별 상태(가능/협의/어려움)만 assets/fit.js 에 있다.
 
-## 아임웹 삽입 코드 (v21)
+## 아임웹 삽입 코드 (현재 운영: v22)
 
 ```html
 <div id="pnm-ai-inquiry"></div>
-<link rel="stylesheet" href="https://paulnmark-dev.github.io/pnm-widget/v21/embed/widget.css">
-<script src="https://paulnmark-dev.github.io/pnm-widget/v21/embed/widget.js" defer></script>
+<link rel="stylesheet" href="https://paulnmark-dev.github.io/pnm-widget/v22/embed/widget.css">
+<script src="https://paulnmark-dev.github.io/pnm-widget/v22/embed/widget.js" defer></script>
 ```
+
+## 버전 기록
+
+- v21 (2026-12-13): 운영 저장소 분리, 강사료 금액 제거(예산 구간별 상태만), GA4 이벤트, lead_id.
+- v22 (2026-12-13): 자동 전송 제거(버튼으로만 전송), 배지 "조건상 추천", 이메일 선택 안내, ?mode=staff 로 일반 문의 탭 바로 열기.
