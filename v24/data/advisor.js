@@ -43,6 +43,8 @@ window.PNM_ADVISOR = {
     { id: 'sim', re: /마켓플레이스|시뮬레이션|경영\s?게임|Marketplace/i, progs: ['sim'], lead: [], boost: { trainer_daniel: 2, trainer_patrick: 2, '32': 2, trainer_terry: 1.5, '33': 1.5, trainer_paul: 1 } },
     { id: 'school', re: /교사|학교|교육청|학생|청소년|학부모/, progs: ['actteach'], lead: [], boost: { trainer_paul: 2, trainer_joe: 2, '33': 1 } }
   ],
+  /* 같은 프로그램 후보일 때 보여주는 순서 (a 가 b 보다 먼저) */
+  order: [{ a: 'trainer_daniel', b: '32', when: ['actteach', 'act', '4mat', '4mat_design', '4mat_plan', '4mat_comm', '4mat_pt', '4mat_lead', 'sim', 'smooth', 'nlp'] }],
   /* 대기업·브랜드 고객 판단용 추가 단어 (기업명 목록은 app.js BIGRE) */
   bigRe: /대기업|그룹사|글로벌\s?브랜드|주요\s?브랜드|계열사/,
   /* 대기업·브랜드 고객일 때 가중치. trainer_paul 은 3순위 안에 반드시 포함 */
