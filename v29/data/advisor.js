@@ -22,7 +22,7 @@ window.PNM_ADVISOR = {
   /* 문의 문장에서 찾는 목적. progs: 먼저 제안할 프로그램, boost: 강사별 가중치, lead: 이 목적이면 1순위 후보, brand: 브랜드 고객 취급 */
   intents: [
     { id: 'keynote', re: /명사|기조\s?강연|기조강연|키노트|keynote|초청\s?강연/i, progs: [], lead: ['koo'], boost: { koo: 8, '34': 6, Jasmine: 4, sejin: 4, '63': 4, trainer_paul: 3, shmagic: 3, trainer_hyunjin: 1.5, trainer_joe: 1 }, fmt: '특강·기조강연' },
-    { id: 'samsung', re: /삼성/, kind: 'talk', progs: [], lead: ['63'], boost: { '63': 4 } },
+    { id: 'samsung', re: /삼성/, kind: 'talk', need: 'keynote', progs: [], lead: ['63'], boost: { '63': 4 } },
     { id: 'keynote2', re: /명사|기조\s?강연|기조강연|키노트|keynote|초청\s?강연/i, progs: [], lead: ['34'], boost: {} },
     { id: 'comm', re: /커뮤니케이션|소통|대화법|피드백/, progs: [], lead: [], boost: { trainer_daim: 4 } },
     { id: 'impact', re: /임팩트|색다른|재미있|재밌|창의적인 강|기억에 남|강렬|행사|송년|시무식|킥오프|오프닝/i, progs: [], lead: ['shmagic'], boost: { shmagic: 8, koo: 3, trainer_paul: 1 }, fmt: '특강·행사 강연' },
