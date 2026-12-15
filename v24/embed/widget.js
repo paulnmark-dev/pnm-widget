@@ -1,5 +1,5 @@
 /* Paul&Mark AI 문의 위젯 로더 v24 (미리보기, 형 승인 전 아임웹 연결 금지. 운영 고정본. 이 폴더는 수정 금지, 새 버전은 새 폴더) */
-(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=24';
+(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=24.1';
 var requestedMode=new URLSearchParams(location.search).get('mode');if(!window.PNM_PENDING_MODE&&requestedMode==='staff')window.PNM_PENDING_MODE='staff';
 var list=['data/content.js','data/advisor.js','assets/fit.js','assets/app.js'];
 /* load in parallel, execute in order */
