@@ -330,6 +330,11 @@ function advPick(out,I,big,want,f){
   var paul=out.filter(function(x){return x.ins.key==='trainer_paul'&&ok(x);})[0];
   if(big&&paul&&!top.some(function(t){return t.name===paul.name;})){if(top.length>=3)top[2]=paul;else add(paul);}
   el.forEach(add);
+  var SG=aiSigs().slice(0,4),lock=function(x){return (want&&x.name===want.name)||(big&&paul&&x.name===paul.name);};
+  (ADV.order||[]).forEach(function(o){if(!SG.some(function(k){return (o.when||[]).indexOf(k)>=0;}))return;
+    var ix=function(k){for(var i=0;i<top.length;i++)if(top[i].ins&&top[i].ins.key===k)return i;return -1;};var ib=ix(o.b);if(ib<0)return;var ia=ix(o.a);
+    if(ia>ib){var t=top[ia];top[ia]=top[ib];top[ib]=t;return;}
+    if(ia<0){var xa=el.filter(function(x){return x.ins.key===o.a;})[0];if(!xa)return;top.splice(ib,0,xa);if(top.length>3){for(var j=top.length-1;j>ib;j--){if(!lock(top[j])){top.splice(j,1);break;}}if(top.length>3)top.length=3;}}});
   return top;}
 function aiRank(){
   var T=aiTags(), f=aiF(), out=[], wantObj=null, I=advIntents(), big=advBig(I), corp=advCorp(I);
