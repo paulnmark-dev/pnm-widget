@@ -302,7 +302,7 @@ function stRank(x){if(x.type!=='pm')return 5;var s=x.ins.staff_type;return s==='
 function lvRank(l){return ({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]!==undefined?({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]:3;}
 /* ===== AI 교육 컨설턴트 (v24): 목적 파악 → 시그니처 프로그램 → 강사 추천 ===== */
 function advText(){var s=ai.course&&C.sigs[ai.course];return ((ai.free||'')+' '+(s?s.name:'')).trim();}
-function advIntents(){var t=advText(),o=[];if(!t)return o;(ADV.intents||[]).forEach(function(it){if(it.kind&&it.kind!==(ai.len==='long'?'long':ai.kind))return;if(it.re.test(t))o.push(it.id);});return o;}
+function advIntents(){var t=advText(),o=[];if(!t)return o;(ADV.intents||[]).forEach(function(it){if(it.kind&&it.kind!==(ai.len==='long'?'long':ai.kind))return;if(it.re.test(t))o.push(it.id);});o=o.filter(function(id){var n=ADV.I[id]&&ADV.I[id].need;return !n||o.indexOf(n)>=0;});return o;}
 function advBig(I){var t=advText();return !!t&&(BIGRE.test(t)||(ADV.bigRe&&ADV.bigRe.test(t))||I.some(function(id){return ADV.I[id]&&ADV.I[id].brand;}));}
 function advCorp(I){return !I.some(function(id){return id==='school'||id==='smb'||id==='ngo';});}
 function advP(ins){return ((ADV.people||{})[ins&&ins.key])||{};}
