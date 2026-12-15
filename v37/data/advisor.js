@@ -56,6 +56,8 @@ window.PNM_ADVISOR = {
     red: ['31', '32', '33', 'shmagic', 'kimjaejun', 'ung', 'sun', 'trainer_patrick', 'trainer_yun', 'Alva', 'Elsa'],
     blue: ['trainer_hyunjin', 'trainer_ptlinsight', 'trainer_youjin', 'trainer_leagrow', 'trainer_insuk', 'Jasmine', 'sejin', '63']
   },
+  /* '폴앤마크 출신' 문구를 보여 줄 강사 (현직 강사는 제외) */
+  alumniShow: ['Jasmine', 'sejin', '63', 'trainer_insuk'],
   /* 이 목적에서는 항상 1순위 */
   first: { keynote: 'koo' },
   /* 자동 추천에서 빼는 세바시 연사 (희망 강사로 직접 고르면 표시) */
