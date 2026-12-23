@@ -560,9 +560,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function hostSubmit(ev){var t=ev.target;if(!t||!t.closest||(EMB&&EMB.contains(t)))return;var g=genForm();if(!g||!g.contains(t))return;if(ev.type==='click'&&!t.closest('._input_form_submit,[type=submit]'))return;var n=Date.now();if(n-TRK.gfs<5000)return;TRK.gfs=n;TRK.submitted=true;track('general_form_submit',{where:'host_form'});}
 if(EMB){document.addEventListener('submit',hostSubmit,true);document.addEventListener('click',hostSubmit,true);}
 
-/* v39: ?want=<강사 이름>&from=<출처> 로 들어오면 희망 강사를 미리 채운다 (방문자 행동이 아니므로 TRK.cond는 건드리지 않음) */
+/* v39: ?want=<강사 이름>&from=<출처> 로 들어오면 희망 강사를 미리 채운다. 위젯 강사 목록에 없는 이름(예: 글로벌 파트너)도 문의 내용에는 그대로 넘긴다. 방문자 행동이 아니므로 TRK.cond는 건드리지 않음 */
 var PREF=null;
-function prefillWant(){try{var u=new URLSearchParams(location.search),w=(u.get('want')||'').trim();if(!w)return;var ok=INST.some(function(i){return i.name===w;})||SEB.some(function(s){return s.name===w;});if(!ok)return;PREF={want:w,from:(u.get('from')||'').slice(0,60)};ai.want=w;if(ai.len==='long')ai.len='short';save(KA,ai);}catch(e){PREF=null;}}
+function prefillWant(){try{var u=new URLSearchParams(location.search),w=(u.get('want')||'').replace(/[<>"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,40);if(!w)return;PREF={want:w,from:(u.get('from')||'').slice(0,60)};ai.want=w;if(ai.len==='long')ai.len='short';save(KA,ai);}catch(e){PREF=null;}}
 function prefillApply(){if(!PREF)return;try{if(mode!=='ai'&&!window.PNM_PENDING_MODE)setMode('ai');var w=$('#a-want');if(w)w.value=PREF.want;var am=$('#a-more');if(am)am.open=true;drawAI();}catch(e){}track('prefill_instructor',{want:PREF.want,from:PREF.from});}
 function boot(){
   var app=EMB||$('#app'), page=EMB?'quote':document.documentElement.getAttribute('data-page'); if(EMB)EMB.classList.add('pnm-w');
